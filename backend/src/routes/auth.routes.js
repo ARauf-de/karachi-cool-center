@@ -1,0 +1,20 @@
+import { Router } from "express";
+import { registerUser, getCaptcha, verifyOtp, verifyLoginOtp, resendOtp, loginUser, logoutUser, refreshAccessToken, getCurrentUser, changePassword, updateAccountDetails, updateProfilePicture } from "../controllers/auth.controller.js";
+import { verifyJWT } from "../middleware/auth.middleware.js";
+import { authLimiter, otpLimiter, captchaLimiter } from "../middleware/security.middleware.js";
+import upload from "../middleware/multer.middleware.js";
+
+const r = Router();
+r.get("/captcha", captchaLimiter, getCaptcha);
+r.post("/register", authLimiter, registerUser);
+r.post("/verify-otp", otpLimiter, verifyOtp);
+r.post("/verify-login-otp", otpLimiter, verifyLoginOtp);
+r.post("/resend-otp", otpLimiter, resendOtp);
+r.post("/login", authLimiter, loginUser);
+r.post("/logout", logoutUser);
+r.post("/refresh", refreshAccessToken);
+r.get("/me", verifyJWT, getCurrentUser);
+r.patch("/account", verifyJWT, updateAccountDetails);
+r.post("/change-password", verifyJWT, changePassword);
+r.patch("/profile-picture", verifyJWT, upload.single("profilePicture"), updateProfilePicture);
+export default r;

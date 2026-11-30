@@ -1,0 +1,19 @@
+KARACHI COOL CENTER - chalane ka tareeqa (Windows)
+
+1) backend folder mein apni purani .env file rakhein (is zip mein .env nahi hai).
+   Naye features ke liye .env mein koi nayi cheez nahi chahiye.
+2) Terminal 1:   cd backend   ->   npm install   ->   npm run dev
+   Yeh likha aana chahiye:  API listening on http://localhost:5000  aur  MongoDB connected.
+   Is terminal ko band na karein.
+3) Terminal 2:   cd frontend  ->   npm install   ->   npm run dev
+   Phir browser mein  http://localhost:5173
+4) Login: pehla account khud admin banta hai. Agar "waiting for admin approval" aaye:
+      cd backend
+      node scripts/make-admin.js --list
+      node scripts/make-admin.js apni-email@gmail.com
+5) Login mein captcha aata hai, phir OTP email par aata hai.
+
+Sahi version ki pehchan: public menu mein "Used items" aur "Track repair" hon,
+dashboard menu mein Reports, Expenses, Follow-ups, Products, "New system / backup" hon.
+
+Dukan live karne se pehle .env ke sab passwords / keys (MongoDB, JWT, Gmail, Cloudinary) badal dein.

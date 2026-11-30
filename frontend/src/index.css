@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body { @apply bg-white font-sans text-slate-800 antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4 { @apply font-display tracking-tight; }
+:focus-visible { outline: 2px solid #1f93f5; outline-offset: 2px; border-radius: 6px; }
+::selection { background: #bfe0ff; color: #0a1424; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-frost-400/30 bg-frost-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-frost-500; }
+  .on-dark .eyebrow, .eyebrow-dark { @apply border-frost-300/25 bg-frost-300/10 text-frost-300; }
+  .glass { @apply border border-white/10 bg-white/[.06] backdrop-blur-xl; }
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card; }
+  .label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-frost-500 focus:ring-4 focus:ring-frost-500/15 disabled:bg-slate-50 disabled:text-slate-500; }
+  .input-error { @apply border-red-400 focus:border-red-500 focus:ring-red-500/15; }
+  .scroll-thin { scrollbar-width: thin; }
+}
+
+.grid-lines {
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; @apply rounded-xl bg-slate-200/70; }
+.skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); animation: shimmer 1.4s infinite; }
+.dark-skeleton { @apply bg-white/10; }
+.dark-skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); }
+
+/* Bill printing: only the copy of the bill that lives in <body id="bill-portal"> is printed / saved as PDF. */
+#bill-portal { display: none; }
+@media print {
+  /* @page size/margin is injected by the bill page from the paper size chosen in Shop settings (A5 by default). */
+  html, body { background: #fff !important; }
+  #root { display: none !important; }
+  #bill-portal { display: block !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* the printed sheet fills the paper; --bill-zoom shrinks the screen layout to the paper's width so one bill = one page */
+  #bill-portal .bill-sheet { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; zoom: var(--bill-zoom, 1); }
+  #bill-portal .bill-sheet table, #bill-portal .bill-sheet section, #bill-portal .bill-sheet footer { break-inside: avoid; }
+}
+
+/* Urdu / Punjabi (Shahmukhi) public pages: right-to-left, Nastaliq script. Phone numbers etc. stay LTR via dir="ltr". */
+.lang-rtl, .lang-rtl h1, .lang-rtl h2, .lang-rtl h3, .lang-rtl h4, .lang-rtl button, .lang-rtl input, .lang-rtl textarea, .lang-rtl select { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", serif; letter-spacing: 0 !important; }
+.lang-rtl { line-height: 2; }
+.lang-rtl h1, .lang-rtl h2 { line-height: 1.7; }
+.lang-rtl .tracking-wider, .lang-rtl .tracking-wide, .lang-rtl .uppercase { letter-spacing: 0 !important; text-transform: none !important; }
+.lang-rtl [dir="ltr"], .lang-rtl .num { font-family: Inter, system-ui, sans-serif; line-height: 1.4; }
+
+/* Bill: one clean font everywhere (screen and print), no display font / odd letter-spacing. */
+.bill-sheet, .bill-sheet * { font-family: Inter, "Segoe UI", Arial, sans-serif !important; font-style: normal; }
+.bill-sheet h1 { letter-spacing: .02em !important; }
+.bill-sheet .italic { font-style: italic; }
