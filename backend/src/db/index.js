@@ -32,6 +32,7 @@ const connectDB = async () => {
         cache.conn = await cache.promise;
     } catch (err) {
         cache.promise = null; // allow retry on next request
+        console.error('MONGODB CONNECTION FAILURE:', err.name, err.message);
         throw err;
     }
     // First run: put the shop details + service list in place. Never fatal, never overwrites the owner's edits.
